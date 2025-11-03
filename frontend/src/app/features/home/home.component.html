@@ -1,0 +1,70 @@
+<div class="home-container">
+    <div class="hero-section">
+        <h1>BFF Authentication POC</h1>
+        <p class="subtitle">Secure OAuth 2.1 + PKCE with Keycloak, NestJS, Redis, and Angular</p>
+
+        <!-- Error Messages -->
+        <div *ngIf="sessionExpired" class="alert alert-warning">
+            <strong>There is no active session:</strong> Please log in again.
+        </div>
+
+        <div *ngIf="errorMessage" class="alert alert-error">
+            <strong>Error:</strong> {{ errorMessage }}
+        </div>
+
+        <!-- Not Authenticated View -->
+        <div *ngIf="!(isAuthenticated$ | async)" class="auth-section">
+            <p class="description">
+                Welcome! This is a production-ready authentication system using BFF architecture.
+                Click below to securely log in.
+            </p>
+            <button (click)="login()" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                    <polyline points="10 17 15 12 10 7"></polyline>
+                    <line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+                Login with Keycloak
+            </button>
+        </div>
+
+        <!-- Authenticated View -->
+        <div *ngIf="isAuthenticated$ | async" class="authenticated-section">
+            <div class="user-info" *ngIf="currentUser$ | async as user">
+                <div class="avatar">
+                    {{ (user.firstName?.[0] || user.username[0]) | uppercase }}
+                </div>
+                <div class="user-details">
+                    <h2>Welcome, {{ user.firstName || user.username }}!</h2>
+                    <p class="email">{{ user.email }}</p>
+                    <div class="roles">
+                        <span class="role-badge" *ngFor="let role of user.roles">
+                            {{ role }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button (click)="navigateToProfile()" class="btn btn-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    View Profile
+                </button>
+                <button (click)="logout()" class="btn btn-outline">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

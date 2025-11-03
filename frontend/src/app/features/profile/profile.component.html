@@ -1,0 +1,93 @@
+<div class="profile-container">
+    <div class="profile-header">
+        <button (click)="goBack()" class="back-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to Home
+        </button>
+        <h1>User Profile</h1>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Loading profile...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-message">
+        <p>{{ error }}</p>
+        <button (click)="loadProfile()" class="btn btn-primary">Retry</button>
+    </div>
+
+    <!-- Profile Content -->
+    <div *ngIf="user && !loading" class="profile-content">
+        <div class="profile-card">
+            <div class="profile-avatar">
+                {{ (user.firstName?.[0] || user.username[0]) | uppercase }}
+            </div>
+
+            <div class="profile-section">
+                <h2>Personal Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Username</label>
+                        <p>{{ user.username }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Email</label>
+                        <p>{{ user.email }}</p>
+                    </div>
+                    <div class="info-item" *ngIf="user.firstName">
+                        <label>First Name</label>
+                        <p>{{ user.firstName }}</p>
+                    </div>
+                    <div class="info-item" *ngIf="user.lastName">
+                        <label>Last Name</label>
+                        <p>{{ user.lastName }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>User ID</label>
+                        <p class="user-id">{{ user.userId }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h2>Roles & Permissions</h2>
+                <div class="roles-container">
+                    <h3>Assigned Roles</h3>
+                    <div class="roles-list">
+                        <span class="role-badge" *ngFor="let role of user.roles">
+                            {{ role }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="permissions-container" *ngIf="user.permissions && user.permissions.length > 0">
+                    <h3>Permissions</h3>
+                    <div class="permissions-list">
+                        <span class="permission-badge" *ngFor="let permission of user.permissions">
+                            {{ permission }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <button (click)="logout()" class="btn btn-danger">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
